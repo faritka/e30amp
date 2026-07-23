@@ -1,0 +1,86 @@
+/*
+ * Copyright (c) 2026 Farit N
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+    chosen {
+        zephyr,console = &usart1;
+        zephyr,shell-uart = &usart1;
+        zephyr,sram = &sram0;
+        zephyr,flash = &flash0;
+    };
+};
+
+/ {
+    zephyr,user {
+        gaincom-gpios = <&gpioa 3 GPIO_ACTIVE_HIGH>;
+        gain12-gpios = <&gpioa 4 GPIO_ACTIVE_HIGH>;
+        gain20-gpios = <&gpioa 6 GPIO_ACTIVE_HIGH>;
+        gain26-gpios = <&gpiob 0 GPIO_ACTIVE_HIGH>;
+        gain32-gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>;
+    };
+};
+
+
+&i2c1 {
+    status = "okay";
+    pinctrl-0 = <&i2c1_scl_pb6 &i2c1_sda_pb7>;
+    pinctrl-names = "default";
+
+    tas5414c@6c {
+        compatible = "ti,tas5414c";
+        reg = <0x6c>;
+        fault-gpios = <&gpioa 2 GPIO_ACTIVE_LOW>;
+        pwmfreq = <0x02>;
+        gain = <0x03>;
+        status = "okay";
+    };
+};
+
+stm32_lp_tick_source: &lptim1 {
+    status = "okay";
+    clocks = <&rcc STM32_CLOCK(APB1, 31)>, 
+        <&rcc STM32_SRC_LSI LPTIM1_SEL(1)>;
+    st,prescaler = <32>;
+};
+
+&usart2 {
+    status = "disabled";
+};
+
+&i2c2 {
+    status = "disabled";
+};
+
+&spi1 {
+    status = "disabled";
+};
+
+&clk_lse {
+    status = "disabled";
+};
+
+&clk_lsi {
+    status = "okay";
+};
+
+&iwdg {
+    status = "disabled";
+};
+
+&rtc {
+    status = "disabled";
+};
+
+&timers2 {
+    status = "disabled";
+};
+
+&gpioc {
+    status = "disabled";
+};
+
+&gpioh {
+    status = "disabled";
+};

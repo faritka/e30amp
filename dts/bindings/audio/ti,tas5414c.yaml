@@ -1,0 +1,45 @@
+# Copyright (c) 2024, Farit N
+# SPDX-License-Identifier: Apache-2.0
+
+description: Audio amplifier TAS5414C
+
+compatible: "ti,tas5414c"
+
+include: base.yaml
+
+properties:
+    fault-gpios:
+        type: phandle-array
+        description: The GPIO that indicates there is an amplifier fault
+        required: false
+
+    pwmfreq:
+      type: int
+      required: false
+      default: 0x01
+      description: |
+        Switching PWM Frequency:
+        0x01: 417 kHz 
+        0x00: 500 kHz
+        0x02: 357 kHz
+
+    gain:
+      type: int
+      required: false
+      default: 0x02
+      description: |
+        Default Amplifier Gain:
+        0x00: 12 dB 
+        0x01: 20 dB
+        0x02: 26 dB
+        0x03: 32 dB
+
+    autostart:
+      type: boolean
+      required: false
+      description: |
+        Auto starts the amplifier. 
+        Otherwise, start it manually.
+
+
+

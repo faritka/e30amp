@@ -1,0 +1,15 @@
+# Copyright (c) 2026
+# SPDX-License-Identifier: Apache-2.0
+
+config TAS5414C
+	bool "TAS5414C amplifier"
+    default y
+    select I2C
+	help
+	  Enable audio amplifier TAS5414C
+
+config AUDIO_AMPLIFIER_INIT_PRIORITY
+	int "Audio amplifier init priority"
+	default KERNEL_INIT_PRIORITY_DEVICE
+	help
+	  TAS5414C driver device initialization priority.
